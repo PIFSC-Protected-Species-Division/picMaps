@@ -30,12 +30,11 @@ if (!has_data) {
 ```
 # picMaps: Mapping & Spatial Utilities for the Pacific Ocean
 
-<p float="center">
-  <img src="logo/picMaps_hex.png" height="250"/> 
-  &nbsp; &nbsp; &nbsp; &nbsp;
-  <img src="logo/noaa_fisheries.png" height="250"/>
+<p align="center">
+  <img src="logo/picMaps_hex.png" height="250" align="middle" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="logo/noaa_fisheries.png" height="150" align="middle" />
 </p>
-
 
 [![picMaps status badge](https://pifsc-protected-species-division.r-universe.dev/badges/picMaps)](https://pifsc-protected-species-division.r-universe.dev/picMaps)
 [![License: CC0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
