@@ -3,6 +3,8 @@
 
 # picMaps: Mapping & Spatial Utilities for the Pacific Ocean
 
+<img src="man/figures/logo.png" align="right" height="139" alt="" />
+
 [![picMaps status
 badge](https://pifsc-protected-species-division.r-universe.dev/badges/picMaps)](https://pifsc-protected-species-division.r-universe.dev/picMaps)
 [![License:

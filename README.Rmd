@@ -28,7 +28,9 @@ if (!has_data) {
   picMaps::set_data_storage(fallback_dir)
 }
 ```
-# picMaps: Mapping & Spatial Utilities for the Pacific Ocean
+# picMaps: Mapping & Spatial Utilities for the Pacific Ocean 
+<img src="man/figures/logo.png" align="right" height="139" alt="" />
+
 
 [![picMaps status badge](https://pifsc-protected-species-division.r-universe.dev/badges/picMaps)](https://pifsc-protected-species-division.r-universe.dev/picMaps)
 [![License: CC0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
