@@ -3,7 +3,7 @@
 
 # picMaps: Mapping & Spatial Utilities for the Pacific Ocean
 
-<p align="center">
+<p float="center">
 
 <img src="logo/picMaps_hex.png" height="250" align="middle" />     
 <img src="logo/noaa_fisheries.png" height="150" align="middle" />
