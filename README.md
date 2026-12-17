@@ -4,9 +4,8 @@
 # picMaps: Mapping & Spatial Utilities for the Pacific Ocean
 
 <p align="center">
-
-<img src="logo/picMaps_hex.png" height="250" align="middle" />     
-<img src="logo/noaa_fisheries.png" height="175" align="middle" />
+<img src="logo/picMaps_hex.png" height="250" align="middle"/>     
+<img src="logo/noaa_fisheries.png" height="175" align="middle"/>
 </p>
 
 [![picMaps status
