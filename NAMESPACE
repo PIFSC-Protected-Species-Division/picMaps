@@ -29,7 +29,6 @@ export(mariana_coast)
 export(mariana_eez)
 export(mhi_region)
 export(nwhi)
-export(oahu_roads)
 export(osm_coast)
 export(osm_download)
 export(osm_install)
@@ -55,6 +54,10 @@ import(stars)
 import(terra, except = c(intersect, union, tail))
 importFrom(abind,adrop)
 importFrom(curl,multi_download)
+importFrom(dplyr,
+  group_by,
+  summarise
+)
 importFrom(magrittr,"%>%")
 importFrom(rmapshaper,ms_simplify)
 importFrom(sf,
@@ -64,7 +67,9 @@ importFrom(sf,
   st_bbox,
   st_buffer,
   st_convex_hull,
+  st_crs,
   st_geometry,
+  st_is_longlat,
   st_is_valid,
   st_make_valid,
   st_read,
@@ -75,21 +80,21 @@ importFrom(sf,
 )
 importFrom(stats,kmeans)
 importFrom(terra,
-  crs,
+  compareGeom,
+  crop,
+  depth,
   ext,
-  flip,
   focal,
   global,
+  merge,
+  ncell,
+  nlyr,
   project,
   rast,
   res,
-  rotate,
-  terrain,
-  values
+  shift,
+  time
 )
+importFrom(tools,R_user_dir)
 importFrom(units,set_units)
-importFrom(utils,
-  download.file,
-  tail,
-  unzip
-)
+importFrom(utils,unzip)

@@ -2,21 +2,24 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_divide_poly}
 \alias{st_divide_poly}
-\title{Divide a polygon into k equal-area polygons}
+\title{Divide a polygon into k approximately equal-area polygons}
 \usage{
-st_divide_poly(polygon, k, n_samples = 10000)
+st_divide_poly(polygon, k, n_samples = 10000, seed = NULL)
 }
 \arguments{
-\item{polygon}{The `sf` polygon object to be divided}
+\item{polygon}{The \code{sf} or \code{sfc} polygon object to be divided.}
 
-\item{k}{The number of resulting polygons}
+\item{k}{The number of resulting polygons.}
 
-\item{n_samples}{The number of sample points to perform k-means clustering and divide the polygon.}
+\item{n_samples}{The number of regular sample points used to perform k-means clustering.}
+
+\item{seed}{Optional integer seed passed to \code{set.seed()} for reproducible clustering.
+Defaults to \code{NULL} (leaves session RNG state untouched).}
 }
 \description{
 Uses k-means clustering and Voronoi tessellation to divide a polygon
-into k equal-area polygons.
+into \code{k} approximately equal-area sub-polygons.
 }
 \author{
-Google Gemini
+Google Gemini and Devin S. Johnson
 }

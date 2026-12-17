@@ -2,16 +2,22 @@
 % Please edit documentation in R/raster_funs.R
 \name{get_grad}
 \alias{get_grad}
-\title{Find gradient field of a elevation raster}
+\title{Find gradient field of an elevation or bathymetry raster}
 \usage{
 get_grad(r, scale = TRUE)
 }
 \arguments{
-\item{r}{SpatRaster object}
+\item{r}{Single-layer \code{SpatRaster} object.}
 
-\item{scale}{Logical, Should the gradient be scaled by resolution of the coordinates. Defaults
-to `scale = TRUE`}
+\item{scale}{Logical. If \code{TRUE} (default), returns cell-step elevation differences
+(\eqn{\Delta_x z = h_x \partial z / \partial x}, \eqn{\Delta_y z = h_y \partial z / \partial y}).
+If \code{FALSE}, divides by coordinate resolution \code{terra::res(r)} to return partial derivatives
+(\eqn{\partial z / \partial x}, \eqn{\partial z / \partial y}) in units of value per coordinate unit.}
 }
 \description{
-Find gradient field of a elevation raster
+Find gradient field of an elevation or bathymetry raster
+}
+\details{
+Uses Horn's (1981) 3x3 weighted central finite-difference kernel, with \code{dx} positive eastward
+and \code{dy} positive northward (upslope \eqn{+\nabla z}).
 }

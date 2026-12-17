@@ -2,26 +2,30 @@
 % Please edit documentation in R/etopo_rast.R
 \name{etopo_rast}
 \alias{etopo_rast}
-\title{Extract Bathymetry Data From Downloaded ETOPO 2022 data.}
+\title{Extract Bathymetry Data From Downloaded ETOPO 2022 Data}
 \usage{
-etopo_rast(x, resolution = 60, ...)
+etopo_rast(x, resolution = 60, keep_crs = TRUE, ...)
 }
 \arguments{
-\item{x}{an \code{sf} spatial object that will define the extent of the bathymetry raster.}
+\item{x}{An \code{sf}, \code{sfc}, or \code{bbox} spatial object defining the extent of the bathymetry raster.}
 
-\item{resolution}{Resolution of the ETOPO bathymetry raster, either \code{60} or \code{30} arc-seconds. Defaults to \code{resolution = 60}.}
+\item{resolution}{Resolution of the ETOPO bathymetry raster, either \code{60} or \code{30} arc-seconds.
+Defaults to \code{60}.}
 
-\item{...}{Addtional arguments passed to \code{terra::\link[terra]{project}}.}
+\item{keep_crs}{Logical. If \code{TRUE} (default) and \code{x} is in a CRS other than \code{EPSG:4326},
+the cropped bathymetry raster is reprojected to \code{sf::st_crs(x)} via \code{terra::project()}.}
+
+\item{...}{Additional arguments passed to \code{terra::\link[terra]{project}} when \code{keep_crs = TRUE}.}
 }
 \description{
-The majority of this function is taken from the \code{topotools} package here: \url{https://github.com/BigelowLab/topotools/tree/main}. It was modified to work within
-the `picMaps` package.
+Portions of this workflow were adapted from \code{topotools}
+(\url{https://github.com/BigelowLab/topotools}) and modified for \code{picMaps}.
 }
 \references{
 \itemize{
 \item NOAA National Centers for Environmental Information. 2022:
 ETOPO 2022 15 Arc-Second Global Relief Model. NOAA National Centers for
-Environmental Information. DOI: 10.25921/fd45-gt74. Accessed 2023-03-17.
-\item \url{https://github.com/BigelowLab/topotools/tree/main}
+Environmental Information. DOI: 10.25921/fd45-gt74.
+\item \url{https://github.com/BigelowLab/topotools}
 }
 }

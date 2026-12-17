@@ -4,10 +4,10 @@
 \alias{hi_watersheds}
 \title{Watersheds}
 \usage{
-hi_watersheds(type = "DAR")
+hi_watersheds(type = c("DAR", "regular"))
 }
 \arguments{
-\item{type}{DAR version (`type="DAR"`; default) or `type="regular"`.}
+\item{type}{DAR version (`type = "DAR"`; default) or `type = "regular"`.}
 }
 \description{
 Watersheds

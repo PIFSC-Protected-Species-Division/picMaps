@@ -2,13 +2,13 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_check_lon}
 \alias{st_check_lon}
-\title{Check for 0-360 Lat/Lon data}
+\title{Check for 0-360 vs -180-180 longitude convention}
 \usage{
 st_check_lon(x)
 }
 \arguments{
-\item{x}{An `sf`, `sfc`, `bbox` object}
+\item{x}{An \code{sf}, \code{sfc}, or \code{bbox} object in geographic (lon/lat) coordinates.}
 }
 \description{
-Check for 0-360 Lat/Lon data
+Check for 0-360 vs -180-180 longitude convention
 }

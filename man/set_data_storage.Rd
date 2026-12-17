@@ -7,10 +7,11 @@
 set_data_storage(path = "~/.picmaps_data")
 }
 \arguments{
-\item{path}{A directory path specifying where spatial data will be stored for the package}
+\item{path}{A directory path specifying where spatial data will be stored for the package.}
 }
 \description{
-The directory specified by \code{path} will be used to store downloaded spatial data. By storing the
-data in a separate directory from the installed package it will not need to be re-downloaded when the package
-is updated. You simply need to rerun this function to let the package functions know where the data is located.
+The directory specified by \code{path} will be used to store downloaded spatial data.
+The configuration is saved in your user-level R config directory
+(\code{tools::R_user_dir("picMaps", "config")}), so both your downloaded data and
+storage path setting persist across package updates.
 }

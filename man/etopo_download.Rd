@@ -2,21 +2,20 @@
 % Please edit documentation in R/etopo_download.R
 \name{etopo_download}
 \alias{etopo_download}
-\title{Download ETOPO 2022 Bathymetery data}
+\title{Download ETOPO 2022 Bathymetry Data}
 \usage{
 etopo_download(resolution = 60, force = FALSE)
 }
 \arguments{
-\item{resolution}{numeric resolution in arcsecs (one of 30, or 60). Defaults to 60 arcsecs.}
+\item{resolution}{Numeric resolution in arc-seconds (one of \code{30} or \code{60}). Defaults to \code{60}.}
 
-\item{force}{Logical. If data has previously been downloaded, it will force a new
-download and update of the OSM data.}
+\item{force}{Logical. If data has previously been downloaded, \code{TRUE} forces a fresh download.}
 }
 \description{
-Downloads bathymetery data for map making.
+Downloads NOAA ETOPO 2022 bed elevation/bathymetry NetCDF data for map making.
 }
 \references{
-https://osmdata.openstreetmap.de/data/land-polygons.html
+\url{https://www.ncei.noaa.gov/products/etopo-global-relief-model}
 }
 \author{
 Devin S. Johnson

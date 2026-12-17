@@ -2,10 +2,10 @@
 % Please edit documentation in R/polygon_funcs.R
 \name{wake_eez}
 \alias{wake_eez}
-\title{Palmyra Kingman US EEZ boundary polygon}
+\title{Wake Island US EEZ boundary polygon}
 \usage{
 wake_eez()
 }
 \description{
-Palmyra Kingman US EEZ boundary polygon
+Wake Island US EEZ boundary polygon
 }

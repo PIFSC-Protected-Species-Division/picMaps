@@ -2,19 +2,22 @@
 % Please edit documentation in R/raster_funs.R
 \name{bc_raster}
 \alias{bc_raster}
-\title{Bhattacharyya distance for 2 raster probability densities}
+\title{Bhattacharyya overlap coefficient or distance for 2 raster probability densities}
 \usage{
-bc_raster(r, s)
+bc_raster(r, s, type = c("coefficient", "distance"))
 }
 \arguments{
-\item{r}{SpatRaster object}
+\item{r}{\code{SpatRaster} object containing non-negative values.}
 
-\item{s}{SpatRaster object}
+\item{s}{\code{SpatRaster} object containing non-negative values on the same grid as \code{r}.}
+
+\item{type}{Either \code{"coefficient"} (default; Bhattacharyya coefficient \eqn{BC \in [0, 1]},
+where 1 indicates identical normalized distributions) or \code{"distance"}
+(Bhattacharyya distance \eqn{D_B = -\ln(BC) \in [0, \infty)}, where 0 indicates identical distributions).}
 }
 \description{
-Bhattacharyya distance for 2 raster probability densities
+Bhattacharyya overlap coefficient or distance for 2 raster probability densities
 }
 \details{
-Computes Bhattacharyya distance for 2 raster UDs.The 2 rasters are first normalized to
-sum to 1.
+Both rasters are first normalized so each layer sums to 1 across non-\code{NA} cells.
 }

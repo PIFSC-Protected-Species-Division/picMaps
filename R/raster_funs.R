@@ -1,135 +1,114 @@
-#' @title Z transform a raster
-#' @param r A spatRaster object from the terra package
+#' @title Z-transform a raster
+#' @param r A \code{SpatRaster} object from the \code{terra} package.
 #' @importFrom terra global
 #' @export
-raster_z <- function(r){
-  return(
-  (r - global(r, "mean", na.rm=TRUE)[1,1]) / global(r, "sd", na.rm=TRUE)[1,1]
-  )
+raster_z <- function(r) {
+  m <- terra::global(r, "mean", na.rm = TRUE)[, 1]
+  s <- terra::global(r, "sd", na.rm = TRUE)[, 1]
+  (r - m) / s
 }
 
-#' @title Bhattacharyya distance for 2 raster probability densities
-#' @param r SpatRaster object
-#' @param s SpatRaster object
+
+#' @title Bhattacharyya overlap coefficient or distance for 2 raster probability densities
+#' @param r \code{SpatRaster} object containing non-negative values.
+#' @param s \code{SpatRaster} object containing non-negative values on the same grid as \code{r}.
+#' @param type Either \code{"coefficient"} (default; Bhattacharyya coefficient \eqn{BC \in [0, 1]},
+#' where 1 indicates identical normalized distributions) or \code{"distance"}
+#' (Bhattacharyya distance \eqn{D_B = -\ln(BC) \in [0, \infty)}, where 0 indicates identical distributions).
 #' @details
-#' Computes Bhattacharyya distance for 2 raster UDs.The 2 rasters are first normalized to
-#' sum to 1.
-#' @importFrom terra global
+#' Both rasters are first normalized so each layer sums to 1 across non-\code{NA} cells.
+#' @importFrom terra global compareGeom
 #' @export
-bc_raster <- function(r,s){
-  r <- r/(global(r, "sum", na.rm=T)[1,1])
-  s <- s/(global(s, "sum", na.rm=T)[1,1])
-  xx <- sqrt(r*s)
-  bc <- global(xx,"sum",na.rm=TRUE)[1,1]
-  return(bc)
-}
+bc_raster <- function(r, s, type = c("coefficient", "distance")) {
+  type <- match.arg(type)
+  terra::compareGeom(r, s, stopOnError = TRUE)
 
-#' @title Find gradient field of a elevation raster
-#' @param r SpatRaster object
-#' @param scale Logical, Should the gradient be scaled by resolution of the coordinates. Defaults
-#' to `scale = TRUE`
-#' @importFrom terra terrain res
-#' @export
-get_grad <- function(r, scale=TRUE){
-  h <- res(r)
-  sa <- terra::terrain(r, v=c('slope', 'aspect'), unit="radians")
-  if(scale){
-    sa[["dx"]] <- h[1]*sa[['slope']]*sin(sa[['aspect']])
-    sa[["dy"]] <- h[2]*sa[['slope']]*cos(sa[['aspect']])
-  } else{
-    sa[["dx"]] <- sa[['slope']]*sin(sa[['aspect']])
-    sa[["dy"]] <- sa[['slope']]*cos(sa[['aspect']])
+  r_min <- terra::global(r, "min", na.rm = TRUE)[, 1]
+  s_min <- terra::global(s, "min", na.rm = TRUE)[, 1]
+  if (any(r_min < 0, na.rm = TRUE) || any(s_min < 0, na.rm = TRUE)) {
+    stop("`r` and `s` must contain non-negative values.", call. = FALSE)
   }
-  sa <- sa[[-c(1:2)]]
-  return(sa)
+
+  r_norm <- r / terra::global(r, "sum", na.rm = TRUE)[, 1]
+  s_norm <- s / terra::global(s, "sum", na.rm = TRUE)[, 1]
+  bc <- terra::global(sqrt(r_norm * s_norm), "sum", na.rm = TRUE)[, 1]
+
+  if (type == "distance") -log(bc) else bc
 }
 
-# #' @title Reconstruct elevation from gradient field
-# #' @param sa SpatRaster with 'dx' and 'dy' layers
-# #' @param template The original SpatRaster (to get CRS/Extent)
-# #' @importFrom terra values res rast as.matrix
-# #' @importFrom Matrix sparseMatrix solve
-# #' @export
-# reverse_grad_final <- function(sa, template) {
-#   # 1. Extract values and flip the Y gradient to match raster indexing
-#   # (Since rows increase Southward, but 'dy' usually assumes North is positive)
-#   dx_vals <- values(sa[["dx"]])
-#   dy_vals <- -values(sa[["dy"]]) # The "Magic" Minus Sign
-#
-#   n <- ncell(template)
-#   nc <- ncol(template)
-#   nr <- nrow(template)
-#
-#   # 2. Identify where we actually have data
-#   valid_idx <- which(!is.na(dx_vals) & !is.na(dy_vals))
-#
-#   # 3. Create the Gradient Operator (Matrix A)
-#   # We want: Elevation[neighbor] - Elevation[current] = Gradient
-#
-#   # Horizontal differences (X)
-#   rows_x <- 1:n
-#   cols_x_curr <- 1:n
-#   cols_x_next <- pmin(1:n + 1, n)
-#   # Avoid wrapping around edges of the raster
-#   edge_x <- which(1:n %% nc == 0)
-#   cols_x_next[edge_x] <- cols_x_curr[edge_x]
-#
-#   Dx <- sparseMatrix(i = rep(rows_x, 2),
-#                      j = c(cols_x_curr, cols_x_next),
-#                      x = rep(c(-1, 1), each = n))
-#
-#   # Vertical differences (Y)
-#   rows_y <- 1:n
-#   cols_y_curr <- 1:n
-#   cols_y_next <- pmin(1:n + nc, n)
-#   # Avoid wrapping off the bottom
-#   edge_y <- which(1:n > (n - nc))
-#   cols_y_next[edge_y] <- cols_y_curr[edge_y]
-#
-#   Dy <- sparseMatrix(i = rep(rows_y, 2),
-#                      j = c(cols_y_curr, cols_y_next),
-#                      x = rep(c(-1, 1), each = n))
-#
-#   # 4. Combine and Filter for NAs
-#   A <- rbind(Dx[valid_idx, ], Dy[valid_idx, ])
-#   b <- c(dx_vals[valid_idx], -dy_vals[valid_idx])
-#
-#   # 5. Solve using Least Squares
-#   # We use the QR decomposition which handles the NAs by finding the best fit
-#   message("Solving large linear system... this may take a moment.")
-#   z_vec <- solve(qr(A), b)
-#
-#   # 6. Reconstruct the SpatRaster
-#   res_rast <- rast(template)
-#   values(res_rast) <- as.numeric(z_vec)
-#
-#   return(res_rast)
-# }
+
+#' @title Find gradient field of an elevation or bathymetry raster
+#' @param r Single-layer \code{SpatRaster} object.
+#' @param scale Logical. If \code{TRUE} (default), returns cell-step elevation differences
+#' (\eqn{\Delta_x z = h_x \partial z / \partial x}, \eqn{\Delta_y z = h_y \partial z / \partial y}).
+#' If \code{FALSE}, divides by coordinate resolution \code{terra::res(r)} to return partial derivatives
+#' (\eqn{\partial z / \partial x}, \eqn{\partial z / \partial y}) in units of value per coordinate unit.
+#' @details
+#' Uses Horn's (1981) 3x3 weighted central finite-difference kernel, with \code{dx} positive eastward
+#' and \code{dy} positive northward (upslope \eqn{+\nabla z}).
+#' @importFrom terra focal res nlyr
+#' @export
+get_grad <- function(r, scale = TRUE) {
+  if (terra::nlyr(r) != 1L) {
+    stop("`get_grad()` expects a single-layer SpatRaster.", call. = FALSE)
+  }
+  h <- terra::res(r)
+  kx <- matrix(c(-1, 0, 1, -2, 0, 2, -1, 0, 1) / 8, nrow = 3, byrow = TRUE)
+  ky <- matrix(c(1, 2, 1, 0, 0, 0, -1, -2, -1) / 8, nrow = 3, byrow = TRUE)
+
+  dx <- terra::focal(r, w = kx, fun = "sum", na.rm = FALSE)
+  dy <- terra::focal(r, w = ky, fun = "sum", na.rm = FALSE)
+
+  if (!scale) {
+    dx <- dx / h[1]
+    dy <- dy / h[2]
+  }
+
+  out <- c(dx, dy)
+  names(out) <- c("dx", "dy")
+  return(out)
+}
 
 
-fill_in <- function(r){
-  holes <- any(is.na(values(r)))
-  while(holes){
-    r <- focal(r, w=3, fun=mean, na.policy="only", na.rm=TRUE)
-    holes <- any(is.na(values(r)))
+fill_in <- function(r) {
+  n_total <- terra::ncell(r)
+  na_prev <- terra::global(r, "isNA")[1, 1]
+  if (na_prev == 0) return(r)
+  if (na_prev >= n_total) {
+    warning("Raster layer contains only NA values and cannot be filled.", call. = FALSE)
+    return(r)
+  }
+
+  while (na_prev > 0) {
+    r <- terra::focal(r, w = 3, fun = "mean", na.policy = "only", na.rm = TRUE)
+    na_curr <- terra::global(r, "isNA")[1, 1]
+    if (na_curr >= na_prev) break
+    na_prev <- na_curr
   }
   return(r)
 }
 
 
 #' @title Fill raster holes and NAs with local interpolation
-#' @param r SpatRaster object
+#' @param r \code{SpatRaster} object.
 #' @details
-#' Uses focal means to infill holes and NAs
-#' @importFrom terra focal
+#' Iteratively applies a 3x3 focal mean to infill \code{NA} cells until all reachable holes are filled.
+#' @importFrom terra focal global ncell nlyr rast time depth
 #' @export
-raster_fill <- function(r){
-  . <- NULL
+raster_fill <- function(r) {
   nms <- names(r)
-  r <- as.list(r)
-  r <- sapply(r, \(x) fill_in(x)) %>% do.call(c,.)
-  names(r) <- nms
-  return(r)
+  t_vals <- terra::time(r)
+  d_vals <- terra::depth(r)
+
+  layers <- lapply(seq_len(terra::nlyr(r)), function(i) fill_in(r[[i]]))
+  out <- terra::rast(layers)
+  names(out) <- nms
+
+  if (!is.null(t_vals) && length(t_vals) == terra::nlyr(out) && !all(is.na(t_vals))) {
+    terra::time(out) <- t_vals
+  }
+  if (!is.null(d_vals) && length(d_vals) == terra::nlyr(out)) {
+    terra::depth(out) <- d_vals
+  }
+  return(out)
 }
-
-

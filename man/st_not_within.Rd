@@ -2,23 +2,25 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_not_within}
 \alias{st_not_within}
-\title{Predicate function for st_filter}
+\title{Predicate function for \code{st_filter}}
 \usage{
-st_not_within(x, y, sparse = TRUE, prepared = TRUE, ...)
+st_not_within(x, y = x, sparse = TRUE, prepared = TRUE, ...)
 }
 \arguments{
-\item{x}{object of class sf, sfc or sfg}
+\item{x}{Object of class \code{sf}, \code{sfc}, or \code{sfg}.}
 
-\item{y}{object of class sf, sfc or sfg; if missing, x is used}
+\item{y}{Object of class \code{sf}, \code{sfc}, or \code{sfg}; defaults to \code{x}.}
 
-\item{sparse}{ogical; should a sparse index list be returned (TRUE) or a dense logical matrix? See \link[sf:st_within]{sf::st_within}.}
+\item{sparse}{Logical; should a sparse index list be returned (\code{TRUE}) or a dense
+logical matrix? See \code{\link[sf:st_within]{sf::st_within}}.}
 
-\item{prepared}{ogical; prepare geometry for x, before looping over y? See \link[sf:st_within]{sf::st_within}.}
+\item{prepared}{Logical; prepare geometry for \code{x} before looping over \code{y}?
+See \code{\link[sf:st_within]{sf::st_within}}.}
 
-\item{...}{passed on to s2_options}
+\item{...}{Passed on to \code{s2_options}.}
 }
 \description{
 Predicate function to use with \code{st_filter} such that
-such that elements of one spatial object are selected if
-they are not contained at all in the other. See \code{\link[sf:st_within]{sf::st_within}}
+elements of \code{x} are selected if they are not contained within \code{y}.
+See \code{\link[sf:st_within]{sf::st_within}}.
 }

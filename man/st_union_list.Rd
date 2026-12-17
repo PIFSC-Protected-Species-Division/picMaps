@@ -2,7 +2,7 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_union_list}
 \alias{st_union_list}
-\title{\code{sf::st_union} for a list of \code{sf} or \code{sfc} objects.}
+\title{\code{sf::st_union} for a list of \code{sf} or \code{sfc} objects}
 \usage{
 st_union_list(x)
 }
@@ -10,7 +10,7 @@ st_union_list(x)
 \item{x}{A list of \code{sf} or \code{sfc} objects.}
 }
 \description{
-\code{sf::st_union} for a list of \code{sf} or \code{sfc} objects.
+\code{sf::st_union} for a list of \code{sf} or \code{sfc} objects
 }
 \author{
 Devin S. Johnson

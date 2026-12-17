@@ -7,11 +7,11 @@
 raster_fill(r)
 }
 \arguments{
-\item{r}{SpatRaster object}
+\item{r}{\code{SpatRaster} object.}
 }
 \description{
 Fill raster holes and NAs with local interpolation
 }
 \details{
-Uses focal means to infill holes and NAs
+Iteratively applies a 3x3 focal mean to infill \code{NA} cells until all reachable holes are filled.
 }

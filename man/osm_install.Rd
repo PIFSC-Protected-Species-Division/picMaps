@@ -2,25 +2,27 @@
 % Please edit documentation in R/osm_install.R
 \name{osm_install}
 \alias{osm_install}
-\title{Download Open Street Map Coastline Shapefile from Daylight Map Distribution}
+\title{Install OpenStreetMap Coastline Shapefile From Local Zip Archive}
 \usage{
 osm_install(zip_file, force = FALSE, clean_shp = TRUE)
 }
 \arguments{
-\item{zip_file}{path to the OSM data .zip file `land-polygons-complete-4326.zip`. If left unspecified, the user will see a directory browser to navigate to it.
-See the url in the references to download it by hand. Also, see `\link{osm_download}` to download and install it.}
+\item{zip_file}{Path to \code{land-polygons-complete-4326.zip}. If omitted in an interactive
+session, a file browser opens so you can select it. See \code{\link{osm_download}} to download
+and install automatically.}
 
-\item{force}{Logical. If data has previously been downloaded or installed, it will force a new
-install and update of the OSM data.}
+\item{force}{Logical. If data has previously been installed, \code{TRUE} forces a rebuild.}
 
-\item{clean_shp}{Logical. If `TRUE` the original shape file will be deleted and only the `.gpkg` file will be retained.}
+\item{clean_shp}{Logical. If \code{TRUE} (default), the unpacked shapefile directory is deleted
+after building the \code{.gpkg} database.}
 }
 \description{
-Downloads OSM data for plotting telemetry data and use distributions.
+Builds the local OSM coastline \code{.gpkg} database from a manually downloaded
+\code{land-polygons-complete-4326.zip} file.
 }
 \references{
-Get information here: https://osmdata.openstreetmap.de/data/land-polygons.html and download with this link
- https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip
+Info: \url{https://osmdata.openstreetmap.de/data/land-polygons.html};
+direct archive: \url{https://osmdata.openstreetmap.de/download/land-polygons-complete-4326.zip}
 }
 \author{
 Devin S. Johnson and Josh M. London

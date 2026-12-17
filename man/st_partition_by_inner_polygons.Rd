@@ -2,7 +2,7 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_partition_by_inner_polygons}
 \alias{st_partition_by_inner_polygons}
-\title{Divide a polygon into Voronoi tessellations based on closeness to inner polygons instead of points}
+\title{Divide a polygon into Voronoi tessellations around inner polygons}
 \usage{
 st_partition_by_inner_polygons(
   outer_poly,
@@ -12,17 +12,17 @@ st_partition_by_inner_polygons(
 )
 }
 \arguments{
-\item{outer_poly}{The `sf` polygon object to be divided}
+\item{outer_poly}{The \code{sf} or \code{sfc} polygon object to be divided.}
 
-\item{inner_polys}{An `sf` data frame containing inner polygons to partition the outer polygon}
+\item{inner_polys}{An \code{sf} data frame containing inner polygons used to partition \code{outer_poly}.}
 
-\item{inner_id}{A column in `inner_polys` which will label the outer polygon partitions.}
+\item{inner_id}{Optional string naming a column in \code{inner_polys} used to label the partitions.}
 
-\item{sample_density}{The density of points used to fill the inner polygons
-to perform the partitioning. Defaults to `sample_density = 5000`.}
+\item{sample_density}{Approximate number of regular points sampled across \code{inner_polys}
+to capture their shape. Defaults to \code{5000}.}
 }
 \description{
-Divide a polygon into Voronoi tessellations based on closeness to inner polygons instead of points
+Divide a polygon into Voronoi tessellations around inner polygons
 }
 \author{
 Google Gemini and Devin S. Johnson

@@ -2,20 +2,20 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_bbox_list}
 \alias{st_bbox_list}
-\title{\code{sf::st_bbox} for a list of \code{sf} or \code{sfc} objects.}
+\title{\code{sf::st_bbox} for a list of \code{sf} or \code{sfc} objects}
 \usage{
 st_bbox_list(x, union = TRUE, as_sfc = FALSE)
 }
 \arguments{
-\item{x}{A list of \code{sf} or \code{sfc} objects.}
+\item{x}{A list of \code{sf}, \code{sfc}, or \code{bbox} objects.}
 
-\item{union}{Logical. Should the bounding box of the union be returned instead of
-a list of bounding boxes.}
+\item{union}{Logical. Should the bounding box of the combined objects be returned
+instead of a list of bounding boxes?}
 
-\item{as_sfc}{Logical. Should the bounding box (boxes) be returned as \code{sfc} objects.}
+\item{as_sfc}{Logical. Should the bounding box (or boxes) be returned as \code{sfc} objects?}
 }
 \description{
-\code{sf::st_bbox} for a list of \code{sf} or \code{sfc} objects.
+\code{sf::st_bbox} for a list of \code{sf} or \code{sfc} objects
 }
 \author{
 Devin S. Johnson

@@ -7,11 +7,12 @@
 hex_size(area = NULL, radius = NULL, sep = NULL)
 }
 \arguments{
-\item{area}{A value (m^2) for the resulting area of a full hexagon cell}
+\item{area}{A value (m^2, or a \code{units} area object) for the resulting area of a full hexagon cell.}
 
-\item{radius}{The value for the distance (m) from the centroids to the edge of full hexagon cells.}
+\item{radius}{The distance (m, or a \code{units} length object) from the centroid to the edge
+midpoint (apothem/inradius) of a full hexagon cell.}
 
-\item{sep}{The distance (m) between centoids of the hexagon grid.}
+\item{sep}{The distance (m, or a \code{units} length object) between adjacent centroids of the hexagon grid.}
 }
 \description{
 Calculates the appropriate \code{cellsize} argument for making

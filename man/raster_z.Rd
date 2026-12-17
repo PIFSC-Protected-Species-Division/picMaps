@@ -2,13 +2,13 @@
 % Please edit documentation in R/raster_funs.R
 \name{raster_z}
 \alias{raster_z}
-\title{Z transform a raster}
+\title{Z-transform a raster}
 \usage{
 raster_z(r)
 }
 \arguments{
-\item{r}{A spatRaster object from the terra package}
+\item{r}{A \code{SpatRaster} object from the \code{terra} package.}
 }
 \description{
-Z transform a raster
+Z-transform a raster
 }

@@ -2,13 +2,13 @@
 % Please edit documentation in R/sf_addons.R
 \name{st_overlap_dateline}
 \alias{st_overlap_dateline}
-\title{Check if spatial data bounds overlap dateline}
+\title{Check if spatial data bounds overlap the antimeridian (dateline)}
 \usage{
 st_overlap_dateline(x)
 }
 \arguments{
-\item{x}{An `sf` spatial data object}
+\item{x}{An \code{sf}, \code{sfc}, or \code{bbox} spatial data object.}
 }
 \description{
-Check if spatial data bounds overlap dateline
+Check if spatial data bounds overlap the antimeridian (dateline)
 }

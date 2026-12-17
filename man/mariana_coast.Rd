@@ -7,12 +7,12 @@
 mariana_coast(keep = 0.5, union = TRUE, crs = 4326)
 }
 \arguments{
-\item{keep}{see \code{\link[picMaps]{osm_coast}}}
+\item{keep}{See \code{\link[picMaps]{osm_coast}}.}
 
-\item{union}{see \code{\link[picMaps]{osm_coast}}}
+\item{union}{See \code{\link[picMaps]{osm_coast}}.}
 
-\item{crs}{A coordinate system object, See \code{\link[sf]{st_transform}}. Defaults to
-ESPG = 4326 with 0-360 longitude values}
+\item{crs}{A coordinate reference system object; see \code{\link[sf]{st_transform}}.
+Defaults to \code{EPSG:4326} with 0-360 longitude values.}
 }
 \description{
 Coast polygons for the Mariana Islands

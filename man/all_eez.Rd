@@ -4,7 +4,12 @@
 \alias{all_eez}
 \title{All Pacific Island US EEZ}
 \usage{
-all_eez()
+all_eez(include_all = FALSE)
+}
+\arguments{
+\item{include_all}{Logical. If `FALSE` (default), returns the 6 Central/North
+Pacific EEZs (`Hawaii`, `Howland_Baker`, `Jarvis`, `Palmyra_Kingman`, `Wake`,
+and `Johnston`). Set `TRUE` to also include `Mariana` and `American_Samoa`.}
 }
 \description{
 All Pacific Island US EEZ

@@ -2,21 +2,22 @@
 % Please edit documentation in R/osm_download.R
 \name{osm_download}
 \alias{osm_download}
-\title{Download Open Street Map Coastline Shapefile from Daylight Map Distribution}
+\title{Download OpenStreetMap Coastline Shapefile}
 \usage{
 osm_download(force = FALSE, clean_shp = TRUE)
 }
 \arguments{
-\item{force}{Logical. If data has previously been downloaded, it will force a new
-download and update of the OSM data.}
+\item{force}{Logical. If data has previously been downloaded, \code{TRUE} forces a fresh
+download and rebuild of the OSM database.}
 
-\item{clean_shp}{Logical. If `TRUE` the original shape file will be deleted and only the `.gpkg` file will be retained.}
+\item{clean_shp}{Logical. If \code{TRUE} (default), the unpacked shapefile directory is deleted
+after building the \code{.gpkg} database.}
 }
 \description{
-Downloads OSM data for plotting telemetry data and use distributions.
+Downloads OSM land polygons for plotting telemetry data and use distributions.
 }
 \references{
-https://osmdata.openstreetmap.de/data/land-polygons.html
+\url{https://osmdata.openstreetmap.de/data/land-polygons.html}
 }
 \author{
 Devin S. Johnson and Josh M. London

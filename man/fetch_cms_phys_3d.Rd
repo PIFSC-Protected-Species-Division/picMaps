@@ -10,7 +10,7 @@ fetch_cms_phys_3d(
   layer,
   timerange,
   verticalrange = 0,
-  return_type = "raster",
+  return_type = c("raster", "stars"),
   progress = FALSE,
   asset = "ARCO",
   username = NULL,
@@ -18,30 +18,30 @@ fetch_cms_phys_3d(
 )
 }
 \arguments{
-\item{region}{An `sf` or `bbox` object. The bounding box will be used as the bounds for CMS
-data subsetting and download}
+\item{region}{An `sf`, `sfc`, or `bbox` object. The bounding box will be used as the bounds
+for CMS data subsetting and download.}
 
-\item{variable}{Variables from the GLOBAL_MULTIYEAR_PHY_001_030 product for download. Must be
-any subset of `c("thetao","so","uo","vo")` any other variables will be ignored.}
+\item{variable}{Variables from the `GLOBAL_MULTIYEAR_PHY_001_030` product for download. Must be
+any subset of `c("thetao", "so", "uo", "vo")`; any other variables will be ignored.}
 
 \item{layer}{One of `"daily"` or `"monthly"` for either temporal resolution.}
 
-\item{timerange}{A 2 vector of start and end dates. Both must be POSIX.}
+\item{timerange}{A 2-element vector of start and end dates (`POSIXt`, `Date`, or ISO strings).}
 
-\item{verticalrange}{Range of depth values to download, e.g., `c(0,-100)` will download
-all CMS depth layers between 0-100m. Default is `0` for surface layer.}
+\item{verticalrange}{Range of depth values to download, e.g., `c(0, -100)` will download
+all CMS depth layers between 0 and 100 m. Default is `0` for the surface layer.}
 
-\item{return_type}{One of `"stars"` or `"raster"`. A `stars` object is the default.}
+\item{return_type}{One of `"raster"` (a `terra::SpatRasterDataset`, default) or `"stars"`.}
 
-\item{progress}{Output process of download.}
+\item{progress}{Output progress of download.}
 
-\item{asset}{See `?CopernicusMarine::cms_download_subset`}
+\item{asset}{See `?CopernicusMarine::cms_download_subset`.}
 
-\item{username}{Copernicus Marine Service account username,
-see `?CopernicusMarine::cms_download_subset` and `?CopernicusMarine::cms_get_username`}
+\item{username}{Copernicus Marine Service account username;
+see `?CopernicusMarine::cms_download_subset` and `?CopernicusMarine::cms_get_username`.}
 
-\item{password}{Copernicus Marine Service password,
-see `?CopernicusMarine::cms_download_subset` and `?CopernicusMarine::cms_get_password`}
+\item{password}{Copernicus Marine Service password;
+see `?CopernicusMarine::cms_download_subset` and `?CopernicusMarine::cms_get_password`.}
 }
 \description{
 Download Copernicus Marine Service physical oceanography data (3d variables)

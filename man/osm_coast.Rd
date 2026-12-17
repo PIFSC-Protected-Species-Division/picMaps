@@ -4,18 +4,23 @@
 \alias{osm_coast}
 \title{Get A Coastline \code{sf} Polygon Object For Plotting and Mapping}
 \usage{
-osm_coast(x, keep = 0.2, union = FALSE)
+osm_coast(x, keep = 0.2, union = FALSE, crop = FALSE)
 }
 \arguments{
-\item{x}{An \code{sf} spatial object. The coastline will be cropped to the bounding box.}
+\item{x}{An \code{sf}, \code{sfc}, or \code{bbox} spatial object defining the query bounding box.}
 
-\item{keep}{The amount of data retained after simplification with \code{\link[rmapshaper]{ms_simplify}}}
+\item{keep}{Numeric in \code{(0, 1]}; proportion of vertices retained after simplification
+with \code{\link[rmapshaper]{ms_simplify}}. Set \code{keep = 1} for no simplification.}
 
-\item{union}{Logical. Should the returned object be returned as a single \code{sf} \code{MULTIPOLYGON} object}
+\item{union}{Logical. Should the returned coastline be unioned into a single \code{MULTIPOLYGON}?}
+
+\item{crop}{Logical. If \code{FALSE} (default), full polygons intersecting the bounding box of \code{x}
+are returned. Set \code{TRUE} to clip coastline polygons strictly to the bounding box.}
 }
 \description{
-Uses downloaded OSM data for constructing an \code{sf} polygon coastline data object.
-Prior to using this function you must run \code{\link[picMaps]{osm_download}}.
+Uses downloaded OSM data to construct an \code{sf} polygon coastline object.
+Prior to using this function you must run \code{\link[picMaps]{osm_download}} or
+\code{\link[picMaps]{osm_install}}.
 }
 \author{
 Josh M. London and Devin S. Johnson
