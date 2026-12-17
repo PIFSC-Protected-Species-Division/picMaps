@@ -1,6 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^testing$
+^logo$
 ^examples$
 ^README\.Rmd$
 ^README\.md$

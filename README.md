@@ -3,7 +3,11 @@
 
 # picMaps: Mapping & Spatial Utilities for the Pacific Ocean
 
-<img src="man/figures/logo.png" align="right" height="139" alt="" />
+<p float="center">
+
+<img src="logo/picMaps_hex.png" height="250"/>        
+<img src="logo/noaa_fisheries.png" height="200"/>
+</p>
 
 [![picMaps status
 badge](https://pifsc-protected-species-division.r-universe.dev/badges/picMaps)](https://pifsc-protected-species-division.r-universe.dev/picMaps)
