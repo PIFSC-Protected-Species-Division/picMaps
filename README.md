@@ -355,6 +355,8 @@ sst_filled <- raster_fill(cms_surf[["thetao"]])
 
 ## Disclaimer
 
+<img src="logo/noaa_fisheries.png" alt="NOAA Fisheries" width="160" />
+
 *This software package is developed and maintained by scientists at the
 NOAA Fisheries Pacific Islands Fisheries Science Center and should be
 considered a fundamental research communication. The recommendations and
